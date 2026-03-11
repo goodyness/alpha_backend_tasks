@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ report.title }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+        }
+        .report-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 8px solid #2c3e50;
+        }
+        header {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 24px;
+        }
+        .company-info {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .info-item {
+            font-size: 14px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+        section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 18px;
+            color: #1e293b;
+            border-left: 4px solid #3b82f6;
+            padding-left: 12px;
+            margin-bottom: 15px;
+        }
+        .summary-text, .recommendation-text {
+            background-color: #fff;
+        }
+        .recommendation-text {
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-style: italic;
+            color: #334155;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .metric-card {
+            background-color: #f1f5f9;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .metric-value {
+            display: block;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .metric-name {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #94a3b8;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+        @media print {
+            body { background-color: #fff; margin: 0; }
+            .report-container { box-shadow: none; border-radius: 0; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <header>
+            <h1>{{ report.companyName }} ({{ report.ticker }})</h1>
+            <p style="color: #64748b;">Internal Briefing Report</p>
+        </header>
+
+        <div class="company-info">
+            <div class="info-item">
+                <div class="info-label">Sector</div>
+                <div>{{ report.sector }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Analyst</div>
+                <div>{{ report.analystName }}</div>
+            </div>
+        </div>
+
+        <section>
+            <h2>Executive Summary</h2>
+            <div class="summary-text">
+                {{ report.summary }}
+            </div>
+        </section>
+
+        <section>
+            <h2>Key Points</h2>
+            <ul>
+                {% for point in report.keyPoints %}
+                <li>{{ point }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section>
+            <h2>Risks</h2>
+            <ul>
+                {% for risk in report.risks %}
+                <li>{{ risk }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section>
+            <h2>Recommendation</h2>
+            <div class="recommendation-text">
+                {{ report.recommendation }}
+            </div>
+        </section>
+
+        {% if report.metrics %}
+        <section>
+            <h2>Key Metrics</h2>
+            <div class="metrics-grid">
+                {% for metric in report.metrics %}
+                <div class="metric-card">
+                    <span class="metric-value">{{ metric.value }}</span>
+                    <span class="metric-name">{{ metric.name }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <footer>
+            <span>Generated: {{ report.generatedTimestamp }}</span>
+            <span>{{ report.footer }}</span>
+        </footer>
+    </div>
+</body>
+</html>
